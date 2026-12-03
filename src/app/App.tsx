@@ -1,8 +1,8 @@
+import type { ReactNode } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import {
   ArrowRight,
   Gift,
-  Menu,
   ShieldCheck,
   Trophy,
 } from "lucide-react";
@@ -85,7 +85,7 @@ function FeatureCard({
   title,
   description,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   title: string;
   description: string;
 }) {
