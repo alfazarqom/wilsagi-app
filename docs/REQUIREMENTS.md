@@ -3,7 +3,7 @@
 - Project: WILSAGI
 - Description: Willie Salim Giveaway
 - Version: 1.0.0
-- Status: Approved blueprint; initial scaffold
+- Status: Approved blueprint; initial scaffold with Supabase browser client configured
 
 ## Product objective
 
@@ -20,14 +20,12 @@ Administrator authorization must be assigned through a trusted server-side proce
 ## Functional scope
 
 ### Public
-
 - Home
 - Giveaway listing / exploration
 - Giveaway detail
 - Public winner listing
 
 ### Registered user
-
 - Phone OTP registration and sign-in
 - Profile
 - My participations
@@ -35,7 +33,6 @@ Administrator authorization must be assigned through a trusted server-side proce
 - Winner status
 
 ### Administrator
-
 - Dashboard
 - Giveaway management
 - Prize management
@@ -61,17 +58,24 @@ Administrator authorization must be assigned through a trusted server-side proce
 
 - Mobile-first responsive UI; minimum supported layout width 320px.
 - TypeScript strict mode.
-- Supabase publishable key only in browser code.
-- No service-role or secret keys in frontend environment variables.
+- Supabase publishable key only in browser code; the key is intentionally hardcoded in src/lib/supabase.ts.
+- No service-role or secret keys in frontend code.
 - RLS enabled on all exposed application tables.
 - No credentials or OTP values stored in application localStorage.
 - Pin dependencies and commit a lockfile when dependencies are installed.
 - Keep database migrations versioned and reviewed before remote application.
 
+## Supabase connection
+
+- Selected project: mvwflakurihhakdrlteg.
+- API URL: https://mvwflakurihhakdrlteg.supabase.co.
+- Browser authentication uses the project's public publishable key, hardcoded in src/lib/supabase.ts.
+- The publishable key is not a secret and does not bypass Row Level Security. Database access remains governed by grants and RLS policies.
+- No database migration has been applied, no tables have been created or changed, and no Edge Functions have been deployed as part of this connection change.
+
 ## Out of scope for initial scaffold
 
 - Production SMS provider configuration
-- Live Supabase project connection
 - Database migration execution
 - Production deployment
 - Payment, shipping, or prize fulfilment integrations
