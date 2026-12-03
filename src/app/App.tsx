@@ -207,6 +207,10 @@ export default function App() {
           <Route path="/profile" element={<PlaceholderPage title="Profil" description="Informasi akun dan profil pengguna." />} />
           <Route path="/my-participations" element={<PlaceholderPage title="Partisipasi Saya" description="Riwayat keikutsertaan campaign." />} />
           <Route path="/admin" element={<PlaceholderPage title="Admin Dashboard" description="Ringkasan pengelolaan giveaway." />} />
+          <Route path="/admin/giveaways" element={<PlaceholderPage title="Kelola Giveaway" description="Buat, ubah, dan kelola status campaign giveaway." />} />
+          <Route path="/admin/prizes" element={<PlaceholderPage title="Kelola Hadiah" description="Kelola hadiah dan jumlah kuota untuk setiap giveaway." />} />
+          <Route path="/admin/participants" element={<PlaceholderPage title="Kelola Peserta" description="Tinjau peserta yang terdaftar pada setiap giveaway." />} />
+          <Route path="/admin/winners" element={<PlaceholderPage title="Kelola Pemenang" description="Kelola hasil pengundian dan publikasi pemenang." />} />
           <Route path="*" element={<PlaceholderPage title="Halaman tidak ditemukan" description="Halaman yang Anda cari tidak tersedia." />} />
         </Routes>
       </main>
