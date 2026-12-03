@@ -43,8 +43,16 @@
 
 ## Data access
 
-The browser uses a Supabase client initialized from VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Missing environment variables leave the client uninitialized. Privileged operations must be implemented in a trusted server/database boundary and never use a service-role key in the browser.
+The browser Supabase client is initialized from the project URL and public publishable key hardcoded in `src/lib/supabase.ts`. No Vite environment variables are required. The publishable key is intentionally public and does not bypass database grants or Row Level Security. Privileged operations must be implemented in a trusted server/database boundary and must never use a service-role or secret key in browser code.
 
 ## Routing and authorization
 
 Routes express navigation, not database authorization. Every protected operation must also be enforced by RLS or a trusted server-side function. Admin status must come from trusted authorization metadata or an equivalent server-controlled source.
+
+## Selected Supabase project
+
+- Project ref: `mvwflakurihhakdrlteg`
+- API URL: `https://mvwflakurihhakdrlteg.supabase.co`
+- Client configuration: hardcoded public publishable key in `src/lib/supabase.ts`
+
+The browser client is configured, but no database migration, table creation, policy change, Edge Function deployment, or application deployment is included in this PR.
