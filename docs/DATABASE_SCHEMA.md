@@ -82,13 +82,14 @@ Recommended business constraint: UNIQUE (giveaway_id, user_id) if one person may
 
 Enable RLS on all five tables in exposed schemas.
 
-- Public/anon: read only published giveaway and prize data; read only winner records approved for public announcement.
+- Public/anon: read only published giveaway and prize data. Because the v1.0 schema has no separate winner-publication column, public winner visibility is tied to the parent giveaway reaching status `completed`.
+- Public winner names must be returned through a trusted, sanitized read endpoint (for example, an Edge Function) that selects only the approved display fields. Do not grant public access to `wilsagi_users.phone` or expose the full profile row.
 - Authenticated users: read/update only their own profile where allowed; read their own participation records; create participation only for themselves and eligible campaigns.
 - Admin: manage campaigns, prizes, participants, and winners only after a trusted admin-role check.
 - Never rely on hidden UI controls or client-side route guards as access control.
 - Never expose service-role or secret keys in browser code.
 
-The exact policies, grants, admin role source, and draw RPC/function must be reviewed in SQL before deployment.
+The exact policies, grants, admin role source, sanitized public-winner endpoint, and draw RPC/function must be reviewed in SQL before deployment.
 
 ## Draw integrity
 
