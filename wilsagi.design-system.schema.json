@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wilsagi.app/schemas/wilsagi.design-system.schema.json",
+  "title": "WILSAGI Design System",
+  "description": "Validation schema for wilsagi.design-system.json",
+  "type": "object",
+  "required": [
+    "meta",
+    "foundations",
+    "components",
+    "patterns",
+    "layouts",
+    "accessibility",
+    "responsive",
+    "implementation"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "product",
+        "version",
+        "status",
+        "platform",
+        "framework",
+        "designApproach",
+        "theme"
+      ],
+      "properties": {
+        "name": {
+          "const": "WILSAGI Design System"
+        },
+        "product": {
+          "const": "WILSAGI"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "final",
+            "deprecated"
+          ]
+        },
+        "platform": {
+          "const": "web"
+        },
+        "framework": {
+          "const": "vanilla"
+        },
+        "designApproach": {
+          "const": "mobile-first"
+        },
+        "theme": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "foundations": {
+      "type": "object",
+      "required": [
+        "colors",
+        "typography",
+        "spacing",
+        "radius",
+        "shadows",
+        "breakpoints",
+        "layout",
+        "motion",
+        "zIndex"
+      ]
+    },
+    "components": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "patterns": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "layouts": {
+      "type": "object",
+      "required": [
+        "public",
+        "authenticated",
+        "admin"
+      ]
+    },
+    "accessibility": {
+      "type": "object",
+      "required": [
+        "standard",
+        "minimumContrast",
+        "keyboardNavigation",
+        "visibleFocus",
+        "minimumTouchTarget"
+      ]
+    },
+    "responsive": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "navigation",
+        "grid"
+      ]
+    },
+    "implementation": {
+      "type": "object",
+      "required": [
+        "sourceOfTruth",
+        "framework",
+        "cssMethod",
+        "javascript",
+        "externalSecretsInFrontend"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
