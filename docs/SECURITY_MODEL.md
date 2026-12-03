@@ -29,6 +29,7 @@ Do not implement custom password storage or custom JWT issuance in the browser.
 - Use least privilege for grants and policies.
 - Avoid SECURITY DEFINER unless there is a documented need and a reviewed privilege boundary.
 - Every privileged Edge Function or RPC must validate the caller and intended operation.
+- Public winner display must use a sanitized endpoint that returns only approved winner fields and only for giveaways with status `completed`; never expose `wilsagi_users.phone` or unrestricted profile rows.
 
 ## Browser secrets
 
