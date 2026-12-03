@@ -1,14 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+// Public browser configuration for the approved WILSAGI Supabase project.
+// A publishable key is designed to be exposed in client-side applications.
+// Never replace it with a secret or service_role key.
+const supabaseUrl = "https://mvwflakurihhakdrlteg.supabase.co";
+const supabasePublishableKey = "sb_publishable_nGBEVnx4ZFHEe-ne3SzeOw_y3Lpt4nd";
 
-/**
- * Browser client only.
- * Never place a Supabase secret/service-role key in VITE_* variables.
- * The client remains null until local environment variables are configured.
- */
-export const supabase =
-  supabaseUrl && supabasePublishableKey
-    ? createClient(supabaseUrl, supabasePublishableKey)
-    : null;
+export const supabase = createClient(supabaseUrl, supabasePublishableKey);
