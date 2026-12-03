@@ -31,7 +31,9 @@ Do not implement custom password storage or custom JWT issuance in the browser.
 - Every privileged Edge Function or RPC must validate the caller and intended operation.
 - Public winner display must use a sanitized endpoint that returns only approved winner fields and only for giveaways with status `completed`; never expose `wilsagi_users.phone` or unrestricted profile rows.
 
-## Browser secrets
+## Browser configuration and secrets
+
+The browser client is configured in `src/lib/supabase.ts` with the selected project's URL and public publishable key. The publishable key is designed for client exposure; it is not an authorization control and does not bypass grants or RLS.
 
 Allowed in browser:
 - Supabase project URL
@@ -50,4 +52,4 @@ Winner selection and insertion must happen in one database transaction or equiva
 
 ## Current implementation state
 
-This repository scaffold does not connect to a Supabase project, configure Auth, create policies, or deploy Edge Functions.
+The browser Supabase client is configured for project `mvwflakurihhakdrlteg`. This repository scaffold does not yet configure Auth flows, create database tables or policies, or deploy Edge Functions. No remote database changes are included in this PR.
